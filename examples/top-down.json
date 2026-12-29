@@ -1,0 +1,273 @@
+{
+  "format": "UME_MAP",
+  "formatVersion": 1,
+  "name": "Orchard Keep",
+  "viewMode": "top",
+  "coordinateSystem": {
+    "dimensions": 2,
+    "xDirection": "right",
+    "yDirection": "up",
+    "objectOrigin": "bottom-left",
+    "unitsPerGridCell": 1
+  },
+  "bounds": {
+    "minX": -14,
+    "minY": -8,
+    "maxX": 14,
+    "maxY": 8
+  },
+  "types": [
+    {
+      "id": "wall",
+      "name": "Wall",
+      "builtin": true
+    },
+    {
+      "id": "floor",
+      "name": "Floor",
+      "builtin": true
+    },
+    {
+      "id": "door",
+      "name": "Door",
+      "builtin": true
+    },
+    {
+      "id": "passage",
+      "name": "Passage",
+      "builtin": true
+    },
+    {
+      "id": "chest",
+      "name": "Chest",
+      "builtin": true
+    },
+    {
+      "id": "enemy",
+      "name": "Enemy",
+      "builtin": true
+    },
+    {
+      "id": "trap",
+      "name": "Trap",
+      "builtin": true
+    },
+    {
+      "id": "decoration",
+      "name": "Decoration",
+      "builtin": true
+    }
+  ],
+  "objects": [
+    {
+      "id": "b27b5c58-fc22-47a2-8c9f-29fc880af3c7",
+      "type": "floor",
+      "x": -14,
+      "y": -8,
+      "width": 28,
+      "height": 16,
+      "colorOverride": null,
+      "zIndex": 0
+    },
+    {
+      "id": "095df6c5-6a0f-4cad-b418-4a62704d8519",
+      "type": "wall",
+      "x": -14,
+      "y": -8,
+      "width": 28,
+      "height": 1,
+      "colorOverride": null,
+      "zIndex": 1
+    },
+    {
+      "id": "c9fe53f6-1461-462d-bab5-2cfc5d8d4a9c",
+      "type": "wall",
+      "x": -14,
+      "y": 7,
+      "width": 28,
+      "height": 1,
+      "colorOverride": null,
+      "zIndex": 2
+    },
+    {
+      "id": "5205b6c3-51a7-4021-867a-66fe5fb7d605",
+      "type": "wall",
+      "x": -14,
+      "y": -7,
+      "width": 1,
+      "height": 14,
+      "colorOverride": null,
+      "zIndex": 3
+    },
+    {
+      "id": "aedd4773-db89-42d2-b5ca-1502eb7403b2",
+      "type": "wall",
+      "x": 13,
+      "y": -7,
+      "width": 1,
+      "height": 14,
+      "colorOverride": null,
+      "zIndex": 4
+    },
+    {
+      "id": "9a91060d-6e1e-4a76-8056-c73c475c329a",
+      "type": "wall",
+      "x": -4,
+      "y": -7,
+      "width": 1,
+      "height": 6,
+      "colorOverride": null,
+      "zIndex": 5
+    },
+    {
+      "id": "faa07056-3f9d-4068-9108-84b256c55b71",
+      "type": "wall",
+      "x": -4,
+      "y": 1,
+      "width": 1,
+      "height": 6,
+      "colorOverride": null,
+      "zIndex": 6
+    },
+    {
+      "id": "16444c39-33c8-464a-bbcd-5b4ea4ec0a40",
+      "type": "door",
+      "x": -4,
+      "y": -1,
+      "width": 1,
+      "height": 2,
+      "colorOverride": null,
+      "zIndex": 7
+    },
+    {
+      "id": "bf0b3b83-27e1-42cc-9c52-7f7dc7d0fa8a",
+      "type": "wall",
+      "x": 4,
+      "y": -7,
+      "width": 1,
+      "height": 6,
+      "colorOverride": null,
+      "zIndex": 8
+    },
+    {
+      "id": "86505ae9-7aa0-4f0e-b225-76d9779ae63e",
+      "type": "wall",
+      "x": 4,
+      "y": 1,
+      "width": 1,
+      "height": 6,
+      "colorOverride": null,
+      "zIndex": 9
+    },
+    {
+      "id": "334cdff1-cdc0-4f7b-885e-0270151f598f",
+      "type": "door",
+      "x": 4,
+      "y": -1,
+      "width": 1,
+      "height": 2,
+      "colorOverride": null,
+      "zIndex": 10
+    },
+    {
+      "id": "3bef0c85-d723-451a-86b7-0ec9b36a2c48",
+      "type": "passage",
+      "x": -13,
+      "y": -1,
+      "width": 2,
+      "height": 2,
+      "colorOverride": null,
+      "zIndex": 11
+    },
+    {
+      "id": "7da7a147-bca0-43a6-9465-75e965731074",
+      "type": "passage",
+      "x": 11,
+      "y": -1,
+      "width": 2,
+      "height": 2,
+      "colorOverride": null,
+      "zIndex": 12
+    },
+    {
+      "id": "aa87ae59-8eaa-42f7-afdc-7c8e0cf94843",
+      "type": "chest",
+      "x": -10,
+      "y": 4,
+      "width": 1,
+      "height": 1,
+      "colorOverride": null,
+      "zIndex": 13
+    },
+    {
+      "id": "5b97c1af-bb4e-4f18-b50c-dad3661de54a",
+      "type": "chest",
+      "x": 10,
+      "y": -5,
+      "width": 1,
+      "height": 1,
+      "colorOverride": null,
+      "zIndex": 14
+    },
+    {
+      "id": "e93e3b65-d8b9-4e93-919a-73406cd85548",
+      "type": "trap",
+      "x": 0,
+      "y": -2,
+      "width": 1,
+      "height": 4,
+      "colorOverride": null,
+      "zIndex": 15
+    },
+    {
+      "id": "127ef9bc-f6e3-41d9-83a8-75f3de64c1ca",
+      "type": "enemy",
+      "x": 2,
+      "y": 4,
+      "width": 1,
+      "height": 1,
+      "colorOverride": null,
+      "zIndex": 16
+    },
+    {
+      "id": "e8b985c5-b987-4d3f-aaec-ae0df08857b4",
+      "type": "enemy",
+      "x": 9,
+      "y": 0,
+      "width": 1,
+      "height": 1,
+      "colorOverride": null,
+      "zIndex": 17
+    },
+    {
+      "id": "d480f2ba-495f-4341-a8eb-6c85f6d4bdd4",
+      "type": "enemy",
+      "x": -8,
+      "y": -4,
+      "width": 1,
+      "height": 1,
+      "colorOverride": null,
+      "zIndex": 18
+    },
+    {
+      "id": "8745f475-c3a0-4b99-826b-fd0c26691940",
+      "type": "decoration",
+      "x": -12,
+      "y": -6,
+      "width": 3,
+      "height": 1,
+      "colorOverride": null,
+      "zIndex": 19
+    },
+    {
+      "id": "8a56802f-5662-4afc-ae68-3d24f772b4de",
+      "type": "decoration",
+      "x": 8,
+      "y": 5,
+      "width": 4,
+      "height": 1,
+      "colorOverride": null,
+      "zIndex": 20
+    }
+  ]
+}

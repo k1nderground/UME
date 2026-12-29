@@ -1,0 +1,81 @@
+{
+  "name": "ume",
+  "version": "1.0.1",
+  "description": "Universal Map Editor",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "npm run build && electron . --dev",
+    "build": "npm run typecheck && vite build && esbuild electron/main.ts electron/preload.ts --bundle --platform=node --external:electron --outdir=dist-electron --out-extension:.js=.cjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "lint": "oxlint src electron tests examples",
+    "dist": "npm run build && electron-builder --win --x64",
+    "test:exe": "node tests/exe.cjs",
+    "smoke": "electron tests/smoke.cjs",
+    "test:electron": "npm run smoke && electron tests/files.cjs && electron tests/session.cjs"
+  },
+  "keywords": [],
+  "author": "UME contributors",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "i18next": "^27.2.16",
+    "lucide-react": "^1.95.0",
+    "pixi.js": "^8.24.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.1"
+  },
+  "build": {
+    "appId": "studio.ume.editor",
+    "productName": "UME — Universal Map Editor",
+    "executableName": "UME",
+    "directories": {
+      "output": "release/windows"
+    },
+    "files": [
+      "dist/**/*",
+      "build/icon.png",
+      "dist-electron/**/*",
+      "!node_modules/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "signExecutable": false
+    },
+    "portable": {
+      "artifactName": "UME-Portable-${version}.${ext}"
+    },
+    "nsis": {
+      "artifactName": "UME-Setup-${version}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "linux": {
+      "target": "AppImage"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "compression": "normal"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "oxlint": "^1.99.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

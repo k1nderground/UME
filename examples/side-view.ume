@@ -1,0 +1,329 @@
+{
+  "format": "UME_PROJECT",
+  "formatVersion": 1,
+  "projectId": "348d0801-8700-4df8-b420-33be07598684",
+  "project": {
+    "name": "Ember Vault",
+    "viewMode": "side"
+  },
+  "editor": {
+    "backgroundColor": "#17191f",
+    "gridColor": "#2b2e37",
+    "gridVisible": true,
+    "snapToGrid": true,
+    "camera": {
+      "x": 0,
+      "y": 0,
+      "zoom": 0.67
+    },
+    "selectedObjectId": null,
+    "activeTypeId": "wall",
+    "activeTool": "select"
+  },
+  "typeReferences": [
+    {
+      "id": "wall",
+      "name": "Wall",
+      "builtin": true
+    },
+    {
+      "id": "floor",
+      "name": "Floor",
+      "builtin": true
+    },
+    {
+      "id": "ceiling",
+      "name": "Ceiling",
+      "builtin": true
+    },
+    {
+      "id": "door",
+      "name": "Door",
+      "builtin": true
+    },
+    {
+      "id": "passage",
+      "name": "Passage",
+      "builtin": true
+    },
+    {
+      "id": "chest",
+      "name": "Chest",
+      "builtin": true
+    },
+    {
+      "id": "enemy",
+      "name": "Enemy",
+      "builtin": true
+    },
+    {
+      "id": "trap",
+      "name": "Trap",
+      "builtin": true
+    },
+    {
+      "id": "destructible",
+      "name": "Destructible",
+      "builtin": true
+    },
+    {
+      "id": "decoration",
+      "name": "Decoration",
+      "builtin": true
+    }
+  ],
+  "objects": [
+    {
+      "id": "54703542-a346-4355-9848-338bd8c8d627",
+      "type": "floor",
+      "position": {
+        "x": -14,
+        "y": -8
+      },
+      "size": {
+        "width": 28,
+        "height": 2
+      },
+      "colorOverride": null,
+      "zIndex": 0
+    },
+    {
+      "id": "3237df44-7edc-4e84-9e65-cb010efccbba",
+      "type": "ceiling",
+      "position": {
+        "x": -14,
+        "y": 7
+      },
+      "size": {
+        "width": 28,
+        "height": 1
+      },
+      "colorOverride": null,
+      "zIndex": 1
+    },
+    {
+      "id": "522e3217-76d2-479e-9abf-8ffcc5fc4d71",
+      "type": "wall",
+      "position": {
+        "x": -14,
+        "y": -6
+      },
+      "size": {
+        "width": 1,
+        "height": 13
+      },
+      "colorOverride": null,
+      "zIndex": 2
+    },
+    {
+      "id": "384ec003-78d6-4384-a855-c27f42e30a92",
+      "type": "wall",
+      "position": {
+        "x": 13,
+        "y": -6
+      },
+      "size": {
+        "width": 1,
+        "height": 13
+      },
+      "colorOverride": null,
+      "zIndex": 3
+    },
+    {
+      "id": "ddfb0bd1-cda7-472a-ba54-545e2a37d316",
+      "type": "floor",
+      "position": {
+        "x": -11,
+        "y": -3
+      },
+      "size": {
+        "width": 6,
+        "height": 1
+      },
+      "colorOverride": null,
+      "zIndex": 4
+    },
+    {
+      "id": "6e6dafd4-e6e0-4615-a841-7d780e11cd28",
+      "type": "floor",
+      "position": {
+        "x": -3,
+        "y": 0
+      },
+      "size": {
+        "width": 6,
+        "height": 1
+      },
+      "colorOverride": null,
+      "zIndex": 5
+    },
+    {
+      "id": "eb8b804e-b823-4de0-93f2-00c6156bd786",
+      "type": "floor",
+      "position": {
+        "x": 6,
+        "y": 3
+      },
+      "size": {
+        "width": 7,
+        "height": 1
+      },
+      "colorOverride": null,
+      "zIndex": 6
+    },
+    {
+      "id": "e4838c33-274c-407d-b453-3f9c19aa79b4",
+      "type": "floor",
+      "position": {
+        "x": -13,
+        "y": 4
+      },
+      "size": {
+        "width": 6,
+        "height": 1
+      },
+      "colorOverride": null,
+      "zIndex": 7
+    },
+    {
+      "id": "ed0684e7-eda9-464a-a70d-d57f4971d780",
+      "type": "passage",
+      "position": {
+        "x": -13,
+        "y": -6
+      },
+      "size": {
+        "width": 2,
+        "height": 2
+      },
+      "colorOverride": null,
+      "zIndex": 8
+    },
+    {
+      "id": "3e4168ec-b0d1-4216-8d6d-621772bdf4ce",
+      "type": "passage",
+      "position": {
+        "x": 11,
+        "y": 4
+      },
+      "size": {
+        "width": 2,
+        "height": 3
+      },
+      "colorOverride": null,
+      "zIndex": 9
+    },
+    {
+      "id": "d46df02c-8b72-4d2e-a3d3-ad2f2b5c4b28",
+      "type": "trap",
+      "position": {
+        "x": -5,
+        "y": -6
+      },
+      "size": {
+        "width": 6,
+        "height": 1
+      },
+      "colorOverride": null,
+      "zIndex": 10
+    },
+    {
+      "id": "a9ee89e5-527e-41be-b50c-05adc9f58a65",
+      "type": "enemy",
+      "position": {
+        "x": -8,
+        "y": -2
+      },
+      "size": {
+        "width": 1,
+        "height": 1
+      },
+      "colorOverride": null,
+      "zIndex": 11
+    },
+    {
+      "id": "96c3dd73-5a19-4c8d-8a3b-2b42e8310930",
+      "type": "enemy",
+      "position": {
+        "x": 2,
+        "y": 1
+      },
+      "size": {
+        "width": 1,
+        "height": 1
+      },
+      "colorOverride": null,
+      "zIndex": 12
+    },
+    {
+      "id": "c902101d-6164-4d68-9412-6ff6bfabf27a",
+      "type": "chest",
+      "position": {
+        "x": -11,
+        "y": 5
+      },
+      "size": {
+        "width": 1,
+        "height": 1
+      },
+      "colorOverride": null,
+      "zIndex": 13
+    },
+    {
+      "id": "aa444e99-a1c4-4c5c-81dd-e1e3beeeff5f",
+      "type": "destructible",
+      "position": {
+        "x": 4,
+        "y": -6
+      },
+      "size": {
+        "width": 2,
+        "height": 2
+      },
+      "colorOverride": null,
+      "zIndex": 14
+    },
+    {
+      "id": "f4974e9f-5b19-4def-9d22-f611030a3248",
+      "type": "decoration",
+      "position": {
+        "x": 7,
+        "y": 4
+      },
+      "size": {
+        "width": 2,
+        "height": 1
+      },
+      "colorOverride": null,
+      "zIndex": 15
+    },
+    {
+      "id": "a3ec4eee-11b9-4d85-8b8a-23a568a00fc0",
+      "type": "decoration",
+      "position": {
+        "x": -2,
+        "y": 1
+      },
+      "size": {
+        "width": 1,
+        "height": 1
+      },
+      "colorOverride": null,
+      "zIndex": 16
+    },
+    {
+      "id": "892a904d-7da1-488d-88df-67e3dd755cda",
+      "type": "decoration",
+      "position": {
+        "x": 9,
+        "y": -6
+      },
+      "size": {
+        "width": 3,
+        "height": 1
+      },
+      "colorOverride": null,
+      "zIndex": 17
+    }
+  ]
+}
