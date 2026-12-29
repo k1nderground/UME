@@ -1,0 +1,53 @@
+name: Windows release build
+on:
+  push:
+    branches:
+      - release/windows-v1.0.1
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Test model and editor
+        run: npm test
+      - name: Package Windows x64
+        run: npm run dist -- --publish never
+      - name: Check packaged launch and editor workflows
+        timeout-minutes: 8
+        run: npm run test:exe
+      - name: Record exact source and checksums
+        shell: pwsh
+        run: |
+          $version = node -p 'require("./package.json").version'
+          $files = @("UME-Setup-$version.exe", "UME-Portable-$version.exe")
+          Push-Location release/windows
+          $files | ForEach-Object {
+            if (!(Test-Path -LiteralPath $_)) { throw "Missing artifact: $_" }
+            $h = (Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$h  $_"
+          } | Set-Content -Encoding ascii SHA256SUMS.txt
+          "$env:GITHUB_SHA" | Set-Content -Encoding ascii SOURCE_COMMIT.txt
+          Pop-Location
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: UME-windows-x64
+          path: |
+            release/windows/UME-Setup-*.exe
+            release/windows/UME-Portable-*.exe
+            release/windows/SHA256SUMS.txt
+            release/windows/SOURCE_COMMIT.txt
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
