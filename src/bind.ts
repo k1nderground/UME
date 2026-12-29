@@ -104,7 +104,13 @@ export async function bind(host: HTMLElement) {
     (document.activeElement as HTMLElement)?.blur();
     e.preventDefault();
     i.pos = pos(e);
-    i.down(e.button, e.buttons, e.altKey, e.ctrlKey, state().prefs.Handle);
+    i.down(
+      e.button,
+      e.buttons,
+      e.altKey,
+      e.ctrlKey || e.metaKey,
+      state().prefs.Handle,
+    );
     draw();
   };
   window.addEventListener(
@@ -148,7 +154,10 @@ export async function bind(host: HTMLElement) {
   window.addEventListener("keydown", (e) => {
     if (blocked() || typing((e.target as HTMLElement).tagName)) return;
 
-    const combo = chord(e),
+    const combo =
+        navigator.platform.startsWith("Mac") && e.code === "Backspace"
+          ? "Delete"
+          : chord(e),
       entry = Object.entries(state().prefs.keys).find(
         ([key, value]) =>
           value === combo &&

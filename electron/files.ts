@@ -20,7 +20,7 @@ function write(file: string, data: string) {
     throw Error(file + " " + String(e));
   }
 }
-export function attach(win: BrowserWindow) {
+export function attach(win: BrowserWindow, pending: string[] = []) {
   const root = app.getPath("userData"),
     settings = path.join(root, "settings.json"),
     types = path.join(root, "custom-types", "custom-types.json"),
@@ -64,11 +64,28 @@ export function attach(win: BrowserWindow) {
   const filters = (ext: string) => [
     { name: ext.toUpperCase(), extensions: [ext] },
   ];
+  let listening = false;
+  const openDocument = (file: string) => {
+    if (!listening) {
+      pending.push(file);
+      return;
+    }
+    allowed.add(file);
+    send("document", file);
+    win.show();
+    win.focus();
+  };
   const ops: Ops = {
+    ready() {
+      listening = true;
+      for (const file of pending.splice(0)) openDocument(file);
+    },
     startup() {
-      const file = process.argv
-        .slice(app.isPackaged ? 1 : 2)
-        .find((arg) => !arg.startsWith("-") && /\.ume$/i.test(arg));
+      const file =
+        pending.shift() ??
+        process.argv
+          .slice(app.isPackaged ? 1 : 2)
+          .find((arg) => !arg.startsWith("-") && /\.ume$/i.test(arg));
       if (!file) return null;
       const resolved = path.resolve(file);
       allowed.add(resolved);
@@ -209,4 +226,5 @@ export function attach(win: BrowserWindow) {
       throw Error("IPC");
     return Reflect.apply(ops[k], ops, args);
   });
+  return openDocument;
 }

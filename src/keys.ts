@@ -67,3 +67,12 @@ export function conflicts(
         [context(k), context(action)].includes("global")),
   );
 }
+
+export const displayKey = (key: string) =>
+  navigator.platform.startsWith("Mac")
+    ? key
+        ?.replace("Ctrl+", "⌘")
+        .replace("Alt+", "⌥")
+        .replace("Shift+", "⇧")
+        .replace("Delete", "⌫")
+    : key;

@@ -57,7 +57,7 @@ export function Button({
   active?: boolean;
   disabled?: boolean;
 }) {
-  const key = state().prefs.keys[id];
+  const key = displayKey(state().prefs.keys[id]);
   return (
     <button
       disabled={disabled}
@@ -122,7 +122,7 @@ export function Types() {
                   >
                     <Badge kind={k} />
                     <span>{label(k)}</span>
-                    <kbd>{a.keys[k.id]}</kbd>
+                    <kbd>{displayKey(a.keys[k.id])}</kbd>
                   </button>
                   {!k.builtin && (
                     <Button
@@ -446,3 +446,5 @@ export function Directory() {
     </section>
   );
 }
+
+import { displayKey } from "./keys";

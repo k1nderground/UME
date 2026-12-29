@@ -261,6 +261,10 @@ export async function init() {
       setTimeout(() => handle(event, path), 300);
       return;
     }
+    if (event === "document") {
+      void switchFile(path);
+      return;
+    }
     if (event === "close") {
       (document.activeElement as HTMLElement)?.blur();
       action("Exit");
@@ -282,4 +286,5 @@ export async function init() {
         }
       });
   });
+  await api("ready");
 }

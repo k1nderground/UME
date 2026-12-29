@@ -1,5 +1,6 @@
 export type Listing = { dir: string; files: { path: string; json: boolean }[] };
 export type Ops = {
+  ready: () => void;
   startup: () => string | null;
   open: () => string | null;
   read: (path: string) => string;
@@ -24,7 +25,10 @@ export type Bridge = {
     ...args: Parameters<Ops[K]>
   ) => Promise<ReturnType<Ops[K]>>;
   listen: (
-    fn: (event: "change" | "close" | "refresh", path: string) => void,
+    fn: (
+      event: "document" | "change" | "close" | "refresh",
+      path: string,
+    ) => void,
   ) => void;
 };
 declare global {

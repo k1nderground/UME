@@ -137,7 +137,9 @@ function Settings() {
                       {a.custom.find((v) => v.id === k)?.name ?? t(k)}
                     </span>
                     <button onClick={() => wait(waiting === k ? "" : k)}>
-                      {waiting === k ? t("Press") : a.keys[k] || "—"}
+                      {waiting === k
+                        ? t("Press")
+                        : displayKey(a.keys[k]) || "—"}
                     </button>
                     <Button
                       id="Reset"
@@ -269,3 +271,5 @@ export function Modal() {
     </div>
   );
 }
+
+import { displayKey } from "./keys";

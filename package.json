@@ -12,7 +12,8 @@
     "dist": "npm run build && electron-builder --win --x64",
     "test:exe": "node tests/exe.cjs",
     "smoke": "electron tests/smoke.cjs",
-    "test:electron": "npm run smoke && electron tests/files.cjs && electron tests/session.cjs"
+    "test:electron": "npm run smoke && electron tests/files.cjs && electron tests/session.cjs",
+    "mac": "npm run build && electron-builder --mac dir --arm64 -c.directories.output=release/mac -c.electronDist=node_modules/electron/dist"
   },
   "keywords": [],
   "author": "UME contributors",
@@ -60,7 +61,16 @@
       "target": "AppImage"
     },
     "mac": {
-      "target": "dmg"
+      "target": "dmg",
+      "icon": "build/mac.png",
+      "identity": null,
+      "fileAssociations": [
+        {
+          "ext": "ume",
+          "name": "UME Project",
+          "role": "Editor"
+        }
+      ]
     },
     "compression": "normal"
   },

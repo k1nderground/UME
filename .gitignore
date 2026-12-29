@@ -10,3 +10,6 @@ coverage/
 !.env.example
 .DS_Store
 Thumbs.db
+
+# Local QA reports
+docs/QA-*.md

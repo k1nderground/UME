@@ -1,7 +1,15 @@
 import { attach } from "./files";
-import { app, BrowserWindow } from "electron";
+import { app, BrowserWindow, Menu } from "electron";
 import path from "node:path";
 if (!app.isPackaged) app.setPath("userData", path.resolve(".user-data"));
+const pending: string[] = [];
+let openDocument: ((file: string) => void) | undefined;
+app.on("open-file", (event, file) => {
+  if (!/\.ume$/i.test(file)) return;
+  event.preventDefault();
+  if (openDocument) openDocument(file);
+  else pending.push(file);
+});
 app.whenReady().then(() => {
   const win = new BrowserWindow({
     width: 1440,
@@ -18,8 +26,18 @@ app.whenReady().then(() => {
       preload: path.join(__dirname, "preload.cjs"),
     },
   });
-  attach(win);
-  win.removeMenu();
+  openDocument = attach(win, pending);
+  if (process.platform === "darwin") {
+    Menu.setApplicationMenu(
+      Menu.buildFromTemplate([{ role: "appMenu" }, { role: "windowMenu" }]),
+    );
+    app.on("activate", () => {
+      if (!win.isDestroyed()) {
+        win.show();
+        win.focus();
+      }
+    });
+  } else win.removeMenu();
   win.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
   win.webContents.on("will-navigate", (e) => e.preventDefault());
   win.loadFile(path.join(__dirname, "../dist/index.html"), {
