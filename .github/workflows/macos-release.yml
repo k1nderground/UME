@@ -1,0 +1,71 @@
+name: macOS ARM64 release fallback
+on:
+  push:
+    branches: [release/macos-arm64-v1.0.1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 249cd3a7191cfaac966f33cd602af904153fb7af
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.19.0'
+          cache: npm
+      - name: Verify source and build prerequisites
+        run: |
+          test "$(git rev-parse HEAD)" = 249cd3a7191cfaac966f33cd602af904153fb7af
+          test "$(uname -m)" = arm64
+          node --version
+          npm --version
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Model and static tests
+        run: npm run lint && npm run test
+      - name: Build ARM64 app
+        run: npm run mac
+      - name: Native Electron tests
+        run: |
+          mkdir -p .user-data
+          npm run test:electron
+      - name: Sign, package and verify disk image
+        run: |
+          set -euo pipefail
+          app="$PWD/release/mac/mac-arm64/UME.app"
+          out="$PWD/release/mac/UME-1.0.1-macos-arm64.dmg"
+          stage=$(mktemp -d)
+          mount=$(mktemp -d)
+          codesign --force --deep --sign - "$app"
+          codesign --verify --deep --strict "$app"
+          ditto "$app" "$stage/UME.app"
+          ln -s /Applications "$stage/Applications"
+          hdiutil create -srcfolder "$stage" -volname 'UME 1.0.1' -format UDZO "$out"
+          hdiutil verify "$out"
+          hdiutil attach "$out" -readonly -nobrowse -mountpoint "$mount"
+          trap 'hdiutil detach "$mount" || true' EXIT
+          codesign --verify --deep --strict "$mount/UME.app"
+          file "$mount/UME.app/Contents/MacOS/UME" | grep arm64
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleDocumentTypes' "$mount/UME.app/Contents/Info.plist" | grep ume
+          test "$(readlink "$mount/Applications")" = /Applications
+          hdiutil detach "$mount"
+          trap - EXIT
+          cd release/mac
+          shasum -a 256 UME-1.0.1-macos-arm64.dmg | tee UME-1.0.1-macos-arm64.dmg.sha256
+          stat -f '%z bytes' UME-1.0.1-macos-arm64.dmg
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ume-macos-arm64-v1.0.1
+          path: |
+            release/mac/UME-1.0.1-macos-arm64.dmg
+            release/mac/UME-1.0.1-macos-arm64.dmg.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
